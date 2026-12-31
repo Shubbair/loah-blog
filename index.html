@@ -5,15 +5,34 @@ lang: ar
 
 <div class="posts">
   {% assign arabic_posts = site.posts | where_exp: "post", "post.lang != 'en'" %}
-  {% for post in arabic_posts %}
-    <article class="post">
-      <h1><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h1>
+  <section class="home-intro" aria-labelledby="home-title">
+    <p class="eyebrow"><span class="eyebrow-dot"></span> مساحة للأفكار والأسئلة الكبيرة</p>
+    <h1 id="home-title">أفكار عند <span>حدود الذكاء.</span></h1>
+    <p class="intro-copy">تأملات ومقالات عن الذكاء الاصطناعي، العقل، وما الذي يجعلنا بشراً.</p>
+    <a class="intro-link" href="#articles">اكتشف المقالات <span aria-hidden="true">↓</span></a>
+    <div class="intro-index" aria-hidden="true">دفتر<br>٠١ — ∞</div>
+  </section>
 
-      <div class="entry">
+  <section id="articles" class="article-section" aria-labelledby="articles-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">من دفتر الأفكار</p>
+        <h2 id="articles-title">مقالات وتأملات</h2>
+      </div>
+      <span class="article-count">{{ arabic_posts.size }} مقالات</span>
+    </div>
+  {% for post in arabic_posts %}
+    <article class="post-card">
+      <div class="card-meta">
+        <span class="card-category">ذكاء اصطناعي · أفكار</span>
+        {% if post.date %}<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d.%m.%Y" }}</time>{% endif %}
+      </div>
+      <h3><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h3>
+      <div class="card-excerpt">
         {{ post.excerpt }}
       </div>
-
-      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">اكمل القراءة</a>
+      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">اقرأ المقال <span aria-hidden="true">←</span></a>
     </article>
   {% endfor %}
+  </section>
 </div>
