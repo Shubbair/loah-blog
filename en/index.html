@@ -7,15 +7,34 @@ lang: en
 
 <div class="posts">
   {% assign english_posts = site.pages | where: "lang", "en" | where: "layout", "post" %}
-  {% for post in english_posts %}
-    <article class="post">
-      <h1><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h1>
+  <section class="home-intro" aria-labelledby="home-title">
+    <p class="eyebrow"><span class="eyebrow-dot"></span> A space for ideas and big questions</p>
+    <h1 id="home-title">Thinking at the <span>edge of intelligence.</span></h1>
+    <p class="intro-copy">Essays on artificial intelligence, the mind, and what makes us human.</p>
+    <a class="intro-link" href="#articles">Explore the essays <span aria-hidden="true">↓</span></a>
+    <div class="intro-index" aria-hidden="true">FIELD<br>NOTES — ∞</div>
+  </section>
 
-      <div class="entry">
+  <section id="articles" class="article-section" aria-labelledby="articles-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">From the notebook</p>
+        <h2 id="articles-title">Essays &amp; reflections</h2>
+      </div>
+      <span class="article-count">{{ english_posts.size }} articles</span>
+    </div>
+  {% for post in english_posts %}
+    <article class="post-card">
+      <div class="card-meta">
+        <span class="card-category">AI · Ideas</span>
+        {% if post.date %}<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time>{% endif %}
+      </div>
+      <h3><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h3>
+      <div class="card-excerpt">
         {{ post.content | strip_html | truncatewords: 35 }}
       </div>
-
-      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read more</a>
+      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read the essay <span aria-hidden="true">→</span></a>
     </article>
   {% endfor %}
+  </section>
 </div>
